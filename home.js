@@ -1,0 +1,7 @@
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const homeDestinations=[DESTINATIONS.find(d=>d.id==='gurez'),...DESTINATIONS.filter(d=>d.id!=='gurez')].filter(Boolean).slice(0,3);
+document.getElementById('destinationsHome').innerHTML=homeDestinations.map(d=>`<a class="place-card" href="${d.id==='gurez'?'gurez-valley.html':'plan.html?destination='+d.id}" style="display:block;color:inherit;text-decoration:none"><img src="${d.image}" alt="${d.name}" loading="lazy"><div class="card-body"><span class="tag">${d.region} India</span><h3>${d.name}</h3><p>${d.desc}</p><div class="card-foot"><span>Best season: ${d.season}</span><strong>From ${fmt(d.base)}</strong></div><span class="link">Explore destination ↗</span></div></a>`).join('');
+document.getElementById('tiersHome').innerHTML=TIERS.map(t=>`<article class="tier ${t.id==='diamond'?'featured':''}"><h3>${t.name}</h3><p>${t.desc}</p><div class="tier-price">${fmt(10500*t.factor)}<small> / person, starting estimate</small></div><ul>${t.features.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="package-${t.id}.html">View ${t.name} package ↗</a></article>`).join('');
+const updateAccountNav=()=>{let session=null;try{session=JSON.parse(sessionStorage.getItem('smartTouristSession')||'null')}catch{}document.querySelectorAll('.nav .signin').forEach(a=>{a.textContent=session?'My account':'Sign in';a.href=session?'dashboard.html':'signin.html'})};
+updateAccountNav();
+if(window.SmartTourist)window.SmartTourist.getSession().then(s=>{if(s)updateAccountNav()}).catch(()=>{});

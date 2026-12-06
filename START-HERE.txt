@@ -1,0 +1,35 @@
+SMART TOURIST — START HERE
+
+LOCAL PREVIEW
+1. Install Node.js LTS.
+2. Extract this ZIP.
+3. Open a terminal inside the smart-tourist-final folder.
+4. Run: npm install
+5. Run: npx netlify-cli dev
+6. Open the localhost URL shown in the terminal (usually http://localhost:8888).
+
+CONNECT ACCOUNTS + SAVE BOOKINGS
+1. Create a free Supabase project.
+2. Run supabase-schema.sql in Supabase SQL Editor.
+3. Enable Email authentication. Configure email verification if you want it.
+4. Add these 3 values in Netlify Site configuration > Environment variables:
+   SUPABASE_URL
+   SUPABASE_ANON_KEY
+   SUPABASE_SERVICE_ROLE_KEY
+5. Set Supabase Auth Site URL and allowed redirects to your deployed domain:
+   https://YOUR-DOMAIN/signin.html
+   https://YOUR-DOMAIN/reset-password.html
+6. Deploy/redeploy the project on Netlify.
+
+IMPORTANT
+- The ticket is saved inside the signed-in customer's My bookings account and displays that account's verified email.
+- No booking email is sent. No supplier, hotel, airline or transport reservation is made. No payment is taken.
+- The BOOKED ticket confirms a record saved by Smart Tourist only.
+- Never put SUPABASE_SERVICE_ROLE_KEY in browser files or public source control.
+- Read README.md for full setup and TEST-REPORT.md for what was tested.
+
+RUN AUTOMATED CHECKS
+npm run check
+npm test
+
+The tests use mocked Supabase responses. You must create/configure your own Supabase project and perform a real live signup, login and booking test before public launch.

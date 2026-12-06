@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Your Smart Tourist booking confirmation ticket."><title>Booking ticket | Smart Tourist</title>
+<link rel="stylesheet" href="styles.css"><style>
+.ticket-wrap{max-width:850px;margin:0 auto}.ticket-card{background:#fff;border:1px solid #deded8;border-radius:4px;padding:clamp(24px,5vw,48px);box-shadow:0 14px 50px #0000000b}.ticket-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:1px solid #ddd;padding-bottom:24px}.ticket-brand{font-weight:850;letter-spacing:-.04em;font-size:22px}.ticket-status{background:#eaf3ed;color:#175b37;padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.ticket-number{font-size:clamp(28px,5vw,42px);font-weight:850;letter-spacing:-.05em;margin:26px 0 4px;overflow-wrap:anywhere}.ticket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}.ticket-field span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#777;margin-bottom:6px}.ticket-field b{font-size:17px;color:#090909}.ticket-note{border-top:1px solid #ddd;margin-top:30px;padding-top:20px;color:#626762;font-size:13px;line-height:1.7}.ticket-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.ticket-actions button,.ticket-actions a{cursor:pointer}@media(max-width:560px){.ticket-grid{grid-template-columns:1fr}.ticket-top{display:block}.ticket-status{display:inline-block;margin-top:14px}}@media print{.header,.footer,.ticket-actions,.eyebrow{display:none!important}body{background:#fff}.section{padding:0}.ticket-card{box-shadow:none;border:1px solid #aaa}.ticket-wrap{max-width:none}}
+</style></head><body>
+<header class="header"><a class="brand" href="index.html">◎ smart tourist<i>.</i></a><nav class="nav"><a href="dashboard.html">My bookings</a><a class="navbtn" href="index.html">Home</a></nav></header>
+<main class="wrap section ticket-wrap"><p class="eyebrow">YOUR TRIP, CONFIRMED ON SMART TOURIST</p><h1 class="heading">Booking <em>ticket.</em></h1>
+<div id="ticketContent" class="ticket-card" aria-live="polite">Loading your ticket…</div>
+<div class="ticket-actions"><button class="btn" id="printTicket" type="button">Print / Save as PDF ↗</button><a class="btn secondary" href="dashboard.html">Back to my bookings</a></div>
+</main><footer class="footer"><a class="brand" href="index.html">◎ smart tourist<i>.</i></a><span>Keep this ticket for your records.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="account.js"></script>
+<script>
+(async()=>{
+ const root=document.getElementById("ticketContent"),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+ document.getElementById("printTicket").onclick=()=>window.print();
+ try{
+  const s=await window.SmartTourist.getSession();if(!s){location.replace("signin.html?next="+encodeURIComponent(location.pathname+location.search));return;}
+  const ref=new URLSearchParams(location.search).get("ref");if(!ref)throw new Error("This ticket link is incomplete.");
+  const response=await fetch("/.netlify/functions/list-bookings",{headers:{authorization:"Bearer "+s.access_token}});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not load your ticket.");
+  const b=data.bookings.find(x=>x.booking_ref===ref);if(!b)throw new Error("This ticket was not found in the signed-in account.");
+  const t=b.trip_details||{},party=b.party||{};
+  root.innerHTML=`<div class="ticket-top"><div><div class="ticket-brand">◎ SMART TOURIST<span>.</span></div><p class="hint">TRAVEL BOOKING CONFIRMATION</p></div><span class="ticket-status">BOOKED</span></div>
+   <p class="hint">BOOKING REFERENCE</p><div class="ticket-number">${esc(b.booking_ref)}</div>
+   <p class="sub">This ticket is saved to the customer account shown below.</p>
+   <div class="ticket-grid">
+    <div class="ticket-field"><span>Customer</span><b>${esc(b.customer_name)}</b></div>
+    <div class="ticket-field"><span>Account email</span><b>${esc(b.customer_email)}</b></div>
+    <div class="ticket-field"><span>Destination</span><b>${esc(b.destination)}</b></div>
+    <div class="ticket-field"><span>Package</span><b>${esc(b.package_name)}</b></div>
+    <div class="ticket-field"><span>Departure date</span><b>${esc(b.departure_date)}</b></div>
+    <div class="ticket-field"><span>Duration</span><b>${Number(b.duration_days)} days</b></div>
+    <div class="ticket-field"><span>Travellers</span><b>${Number(party.adults||0)} adults · ${Number(party.children||0)} children · ${Number(party.infants||0)} infants</b></div>
+    <div class="ticket-field"><span>Estimated trip total</span><b>${money(b.estimated_total_inr)}</b></div>
+    <div class="ticket-field"><span>Stay</span><b>${esc(t.hotel||"As selected")} star · ${esc(t.stay||"")}</b></div>
+    <div class="ticket-field"><span>Meal preference</span><b>${esc(t.food||"")} · ${esc(t.mealPlan||"")}</b></div>
+    <div class="ticket-field"><span>Activities</span><b>${esc((t.activities||[]).join(", ")||"As selected")}</b></div>
+    <div class="ticket-field"><span>Booking date</span><b>${new Date(b.created_at).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}</b></div>
+   </div>
+   <div class="ticket-note"><b>What this confirmation means:</b> Your booking has been successfully recorded in your Smart Tourist account under the email address above. This is an in-platform booking confirmation; it is not a hotel, airline or transport supplier voucher, and no payment has been collected through this website.</div>`;
+ }catch(e){root.textContent=e.message;}
+})();
+</script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build a personalized India trip with clear package inclusions and a live trip estimate.">
+<title>Build your trip | Smart Tourist</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="header"><a class="brand" href="index.html"><b>◎</b> smart tourist<i>.</i></a><nav class="nav"><a href="index.html">Home</a><a href="index.html#destinations">Destinations</a><a href="index.html#packages">Packages</a><a class="signin" href="signin.html">Sign in</a></nav></header>
+<main class="wrap section planner">
+  <p class="eyebrow">YOUR JOURNEY, YOUR CHOICES</p><h1 class="heading">Build your <em>India escape.</em></h1>
+  <p class="planner-intro">Choose your destination, travel dates, stay and experiences. Your estimate updates as you customize.</p>
+  <p id="plannerUnavailable" class="warning" role="status" aria-live="polite"></p>
+  <div class="planner-grid">
+    <form id="tripForm" class="planner-form" novalidate>
+      <section class="planner-section"><h2>01 · Destination & travel style</h2>
+        <div class="form-grid">
+          <div class="field"><label for="place">Destination</label><select id="place" required></select></div>
+          <div class="field"><label for="region">Region</label><select id="region"><option value="any">Any region</option><option>North</option><option>West</option><option>South</option><option>Northeast</option></select></div>
+          <div class="field"><label for="climate">Preferred climate</label><select id="climate"><option value="any">No preference</option><option value="cold">Cold / snowy</option><option value="cool">Cool / mountain</option><option value="mild">Mild</option><option value="warm">Warm</option><option value="tropical">Tropical</option></select></div>
+          <div class="field"><label for="origin">Starting city</label><input id="origin" placeholder="e.g. Pune" autocomplete="address-level2"></div>
+        </div>
+        <p class="field-label">What are you interested in?</p><div id="interestChoices" class="check-tiles">
+          <label class="check-tile"><input type="checkbox" value="nature"><span>Nature & hills</span></label>
+          <label class="check-tile"><input type="checkbox" value="beach"><span>Beaches</span></label>
+          <label class="check-tile"><input type="checkbox" value="heritage"><span>History & heritage</span></label>
+          <label class="check-tile"><input type="checkbox" value="food"><span>Food & culture</span></label>
+          <label class="check-tile"><input type="checkbox" value="spirituality"><span>Spirituality</span></label>
+          <label class="check-tile"><input type="checkbox" value="adventure"><span>Adventure</span></label>
+        </div><div id="destinationMatches" class="match-list" aria-live="polite"></div>
+      </section>
+      <section class="planner-section"><h2>02 · Travellers & dates</h2><div class="form-grid">
+        <div class="field"><label for="adults">Adults (12+)</label><input id="adults" type="number" min="1" max="20" value="2" required></div>
+        <div class="field"><label for="children">Children (2–11)</label><input id="children" type="number" min="0" max="10" value="0"></div>
+        <div class="field"><label for="infants">Infants (under 2)</label><input id="infants" type="number" min="0" max="10" value="0"></div>
+        <div class="field"><label for="depart">Departure date</label><input id="depart" type="date" required></div>
+        <div class="field"><label for="duration">Duration</label><select id="duration"><option value="3">3 days / 2 nights</option><option value="4" selected>4 days / 3 nights</option><option value="5">5 days / 4 nights</option><option value="6">6 days / 5 nights</option><option value="7">7 days / 6 nights</option><option value="10">10 days / 9 nights</option></select></div>
+        <div class="field"><label for="budget">Total budget (₹)</label><input id="budget" type="number" min="10000" step="1000" value="50000" required></div>
+      </div></section>
+      <section class="planner-section"><h2>03 · Choose your package</h2><div id="tierChoices" class="tier-select"></div>
+        <div class="form-grid">
+          <div class="field"><label for="hotel">Hotel category</label><select id="hotel"><option value="budget">Value stay</option><option value="3" selected>3-star</option><option value="4">4-star</option><option value="5">5-star</option></select></div>
+          <div class="field"><label for="stay">Stay style</label><select id="stay"><option value="hotel">Hotel</option><option value="resort">Resort</option><option value="villa">Villa</option><option value="penthouse">Penthouse</option></select></div>
+        </div>
+      </section>
+      <section class="planner-section"><h2>04 · Food & experiences</h2>
+        <div class="form-grid">
+          <div class="field"><label for="food">Food preference</label><select id="food"></select></div>
+          <div class="field"><label for="mealPlan">Meal plan</label><select id="mealPlan"><option value="breakfast">Breakfast</option><option value="half">Breakfast + dinner</option><option value="full">Three meals</option><option value="none">No meals included</option></select></div>
+          <div class="field"><label for="pace">Trip pace</label><select id="pace"><option value="balanced">Balanced</option><option value="relaxed">Relaxed</option><option value="active">Active</option></select></div>
+        </div>
+        <p class="field-label">Choose activities</p><div id="activityChoices" class="check-tiles"></div>
+        <p class="field-label">Optional services</p><div id="extrasChoices" class="check-tiles"></div>
+      </section>
+      <section class="planner-section"><h2>05 · Review & confirm booking</h2><div id="budgetSummary" aria-live="polite"></div><div id="budgetWarning" aria-live="polite"></div>
+        <p class="hint">Review your trip and confirm your Smart Tourist booking. Your ticket will be saved in your account under the email address you used to sign in. No payment or external hotel reservation is made here.</p>
+      </section>
+      <div class="planner-actions"><button type="button" class="btn secondary" id="backBtn" disabled>← Back</button><button type="button" class="btn" id="nextBtn">Continue →</button></div>
+    </form>
+    <aside class="planner-aside"><div class="estimate-card"><p class="eyebrow">LIVE TRIP ESTIMATE</p><div id="liveTotal" class="estimate-amount">₹—</div><p id="estimateMeta">Updates as you make selections</p><div class="estimate-divider"></div><p class="estimate-small">Your total is an estimate calculated from the choices you make in this planner.</p></div>
+      <div class="estimate-card"><p class="eyebrow">NEED HELP?</p><p>Your confirmed website booking and ticket will be available in My bookings.</p><a class="link" href="index.html#packages">Compare package levels →</a></div>
+    </aside>
+  </div>
+</main><footer class="footer"><a class="brand" href="index.html">◎ smart tourist<i>.</i></a><span>Explore India with clarity.</span><span>© 2026 Smart Tourist</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="account.js"></script><script src="data.js"></script><script src="plan.js"></script></body></html>

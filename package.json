@@ -1,0 +1,10 @@
+{
+  "name": "smart-tourist-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Tourist responsive travel booking request web app",
+  "scripts": {
+    "test": "node tests/auth-smoke.mjs && node tests/account-client-smoke.mjs && node tests/integration-smoke.mjs",
+    "check": "node --check auth.js && node --check account.js && node --check dashboard.js && node --check home.js && node --check plan.js && node --check data.js && node --check reset-password.js && node --check netlify/functions/public-config.mjs && node --check netlify/functions/create-booking.mjs && node --check netlify/functions/list-bookings.mjs"
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to your Smart Tourist account and continue planning your India journey.">
+  <title>Sign in | Smart Tourist</title><link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-screen">
+    <section class="auth-visual">
+      <a class="auth-brand" href="index.html">◉ SMART TOURIST<span>.</span></a>
+      <div class="auth-visual-copy">
+        <p class="auth-kicker">YOUR INDIA, YOUR WAY</p>
+        <h1>Good journeys<br>begin with <em>you.</em></h1>
+        <p>Pick up where you left off. Your next great escape is closer than you think.</p>
+      </div>
+      <div class="auth-image" role="img" aria-label="Aerial view of Kerala backwaters"></div>
+      <div class="auth-visual-foot"><span>THOUGHTFUL TRAVEL ACROSS INDIA</span><a href="index.html">Explore without signing in ↗</a></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-panel-inner">
+        <a class="auth-back" href="index.html">← Back to website</a>
+        <div class="auth-heading">
+          <p class="auth-kicker">WELCOME BACK</p><h2>Sign in.</h2>
+          <p>Access your trips and continue planning.</p>
+        </div>
+        <form id="signinForm" class="auth-form">
+          <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <div class="password-label"><label for="password">Password</label><a href="#" id="resetPassword">Forgot password?</a></div>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="auth-submit" type="submit">Sign in <span>↗</span></button>
+          <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
+        </form>
+        <p class="auth-switch">New to Smart Tourist? <a href="signup.html">Create an account</a></p>
+        <p class="auth-legal">By continuing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body></html>
